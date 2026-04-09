@@ -1,0 +1,54 @@
+// Version: 1.0.0
+type Depth__221389520 = Float;
+type EntryId__144056575 = Nat;
+type EntryKind__341253210 =
+  {#catch_ : {description : ?Text; species : Text}; #position};
+type Heading__526717862 = Float;
+type Lat__420017575 = Float;
+type LogEntry__570646370 =
+  {
+    depth : Depth__221389520;
+    heading : Heading__526717862;
+    id : EntryId__144056575;
+    kind : EntryKind__341253210;
+    lat : Lat__420017575;
+    lon : Lon__465640858;
+    timestamp : Timestamp__301639476
+  };
+type Lon__465640858 = Float;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type SyncItem__973431597 =
+  {
+    enqueuedAt : Timestamp__301639476;
+    entryId : EntryId__144056575;
+    synced : Bool
+  };
+type TelemetrySnapshot__416712038 =
+  {
+    depth : Depth__221389520;
+    engineLoad : Float;
+    heading : Heading__526717862;
+    salinity : Float;
+    speed : Float;
+    timestamp : Timestamp__301639476;
+    waterTemp : Float
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable lastSyncTimeState : {var value : ?Timestamp__301639476};
+  stable log :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LogEntry__570646370]];
+      var elementIndex : Nat__490723111
+    };
+  stable logState : {var nextId : EntryId__144056575};
+  stable syncQueue :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SyncItem__973431597]];
+      var elementIndex : Nat__490723111
+    };
+  stable telemetryState : {var snapshot : ?TelemetrySnapshot__416712038}
+};

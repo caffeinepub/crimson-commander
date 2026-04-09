@@ -1,0 +1,22 @@
+{
+  "overview": "A professional marine navigation plotter with split-pane visualization — a full-screen bathymetry map on one side and a live Lunar-Cajun telemetry and catch log dashboard on the other. Features NMEA sensor integration, hotkey catch logging, vector overlays, and automatic cloud backup of navigation logs.",
+  "features": [
+    "Split-pane bathymetry map with depth contours and vessel position",
+    "Live telemetry dashboard for water temp, salinity, engine load, and speed",
+    "Hotkey-triggered catch event logging (Spacebar / F-keys)",
+    "Toggleable moon-phase tide and historical drag line overlays",
+    "Persistent navigation log with CSV/JSON export",
+    "Offline-first cloud sync of navigation logs"
+  ],
+  "category": "productivity",
+  "tags": [
+    "marine",
+    "navigation",
+    "fishing",
+    "plotter",
+    "telemetry",
+    "nmea",
+    "bathymetry"
+  ],
+  "last_updated": "2026-04-09T05:57:36.808Z"
+}

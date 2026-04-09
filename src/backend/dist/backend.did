@@ -1,0 +1,80 @@
+type Timestamp = int;
+type TelemetrySnapshot = 
+ record {
+   depth: Depth;
+   engineLoad: float64;
+   heading: Heading;
+   salinity: float64;
+   speed: float64;
+   timestamp: Timestamp;
+   waterTemp: float64;
+ };
+type TelemetryInput = 
+ record {
+   depth: Depth;
+   engineLoad: float64;
+   heading: Heading;
+   salinity: float64;
+   speed: float64;
+   timestamp: Timestamp;
+   waterTemp: float64;
+ };
+type SyncStatus = 
+ record {
+   lastSyncTime: opt Timestamp;
+   pendingCount: nat;
+ };
+type PositionInput = 
+ record {
+   depth: Depth;
+   heading: Heading;
+   lat: Lat;
+   lon: Lon;
+   timestamp: Timestamp;
+ };
+type Lon = float64;
+type LogEntry = 
+ record {
+   depth: Depth;
+   heading: Heading;
+   id: EntryId;
+   kind: EntryKind;
+   lat: Lat;
+   lon: Lon;
+   timestamp: Timestamp;
+ };
+type Lat = float64;
+type Heading = float64;
+type EntryKind = 
+ variant {
+   catch: record {
+            description: opt text;
+            species: text;
+          };
+   position;
+ };
+type EntryId = nat;
+type Depth = float64;
+type CatchInput = 
+ record {
+   depth: Depth;
+   description: opt text;
+   heading: Heading;
+   lat: Lat;
+   lon: Lon;
+   species: text;
+   timestamp: Timestamp;
+ };
+service : {
+  clearLog: () -> ();
+  deleteLogEntry: (id: EntryId) -> (bool);
+  exportLog: () -> (vec LogEntry) query;
+  getPendingCount: () -> (nat) query;
+  getSyncStatus: () -> (SyncStatus) query;
+  getTelemetry: () -> (opt TelemetrySnapshot) query;
+  logCatch: (input: CatchInput) -> (EntryId);
+  logPosition: (input: PositionInput) -> (EntryId);
+  markEntrySynced: (entryId: EntryId) -> ();
+  queryLog: (fromTime: Timestamp, toTime: Timestamp) -> (vec LogEntry) query;
+  updateTelemetry: (input: TelemetryInput) -> ();
+}
